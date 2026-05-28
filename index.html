@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaibhavi ❤️ Chandan — Our Love Story</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['Dancing Script', 'cursive'],
+            pop: ['Poppins', 'sans-serif'],
+            quick: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            rose: { 50: '#fff1f2', 100: '#ffe4e6', 200: '#fecdd3', 300: '#fda4af', 400: '#fb7185', 500: '#f43f5e' },
+            blush: '#FFF0F5',
+            lavender: '#E8D5F5',
+            peach: '#FFDAB9',
+            sunset: '#FF9A8B',
+            love: '#FF6B81',
+            dreamy: '#F8E8FF',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-blush font-quick text-gray-700 overflow-x-hidden">
+
+  <!-- Floating Particles Canvas -->
+  <canvas id="particlesCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="font-script text-2xl text-rose-500 hover:text-rose-600 transition-colors">V ❤️ C</a>
+      <button id="mobileMenuBtn" class="md:hidden text-rose-500">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+      <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white/90 backdrop-blur-lg shadow-lg rounded-b-2xl">
+        <div class="flex flex-col p-4 gap-2">
+          <a href="#home" class="nav-link-mobile">Home</a>
+          <a href="#story" class="nav-link-mobile">Our Story</a>
+          <a href="#gallery" class="nav-link-mobile">Gallery</a>
+          <a href="#status" class="nav-link-mobile">Status</a>
+          <a href="#favorites" class="nav-link-mobile">Favorites</a>
+          <a href="#letters" class="nav-link-mobile">Love Letters</a>
+          <a href="#wellness" class="nav-link-mobile">Chinna Care 💗</a>
+          <a href="#dreams" class="nav-link-mobile">Dreams</a>
+          <a href="#forgiveness" class="nav-link-mobile">Forgiveness</a>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#story" class="nav-link">Our Story</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#status" class="nav-link">Status</a>
+        <a href="#favorites" class="nav-link">Favorites</a>
+        <a href="#letters" class="nav-link">Letters</a>
+        <a href="#wellness" class="nav-link">Chinna Care 💗</a>
+        <a href="#dreams" class="nav-link">Dreams</a>
+        <a href="#forgiveness" class="nav-link">Forgiveness</a>
+        <button id="musicToggle" class="ml-2 w-10 h-10 rounded-full bg-rose-100 hover:bg-rose-200 flex items-center justify-center transition-all hover:scale-110" title="Toggle Music">
+          <i data-lucide="volume-x" class="w-5 h-5 text-rose-500" id="musicIcon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HOME SECTION ===== -->
+  <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-pink-200 via-lavender to-peach opacity-60"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-blush/80 to-transparent"></div>
+    <div class="relative z-10 text-center px-6 max-w-4xl">
+      <div class="mb-8 animate-float">
+        <span class="text-6xl sm:text-8xl">💕</span>
+      </div>
+      <h1 class="font-script text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-rose-500 mb-4 hero-title animate-fade-in">
+        Vaibhavi <span class="text-rose-400">&hearts;</span> Chandan
+      </h1>
+      <p class="text-xl sm:text-2xl md:text-3xl font-script text-rose-400 mb-6 animate-fade-in-delay hero-subtitle">
+        Our Beautiful Love Story
+      </p>
+      <div class="glass-card inline-block px-8 py-4 mb-8 animate-fade-in-delay-2">
+        <p id="loveQuote" class="text-rose-600 font-medium italic text-lg max-w-lg mx-auto transition-all duration-700"></p>
+      </div>
+      <div class="flex flex-col items-center gap-4 animate-fade-in-delay-3">
+        <a href="#story" class="group inline-flex items-center gap-2 bg-gradient-to-r from-rose-400 to-pink-400 text-white px-8 py-4 rounded-full font-semibold shadow-lg shadow-rose-200 hover:shadow-rose-300 hover:scale-105 transition-all duration-300">
+          Explore Our Story
+          <i data-lucide="arrow-down" class="w-5 h-5 group-hover:translate-y-1 transition-transform"></i>
+        </a>
+        <p class="text-rose-400 text-sm mt-2" id="daysTogetherHome"></p>
+      </div>
+    </div>
+    <div class="scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <i data-lucide="chevron-down" class="w-8 h-8 text-rose-300"></i>
+    </div>
+  </section>
+
+  <!-- ===== OUR STORY TIMELINE ===== -->
+  <section id="story" class="py-24 px-4 relative">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-rose-500 mb-4">Our Story 💕</h2>
+        <p class="text-rose-400 text-lg">Every moment with you is a treasure, Chinna</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-rose-300 to-pink-300 mx-auto rounded-full mt-4"></div>
+      </div>
+      <div class="relative">
+        <div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-rose-200 via-pink-200 to-lavender rounded-full hidden md:block"></div>
+        <div class="absolute left-6 top-0 bottom-0 w-1 bg-gradient-to-b from-rose-200 via-pink-200 to-lavender rounded-full md:hidden"></div>
+        <div id="timelineContainer" class="space-y-12"></div>
+      </div>
+      <div class="text-center mt-12">
+        <button id="addMemoryBtn" class="glass-btn inline-flex items-center gap-2 px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">
+          <i data-lucide="plus-circle" class="w-5 h-5"></i> Add New Memory
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PHOTO GALLERY ===== -->
+  <section id="gallery" class="py-24 px-4 relative bg-gradient-to-b from-blush to-dreamy">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-rose-500 mb-4">Our Gallery 📸</h2>
+        <p class="text-rose-400 text-lg">Capturing love, one smile at a time</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-rose-300 to-pink-300 mx-auto rounded-full mt-4"></div>
+      </div>
+      <div id="galleryGrid" class="columns-2 sm:columns-3 md:columns-4 gap-4 space-y-4"></div>
+      <div class="text-center mt-12">
+        <button id="addPhotoBtn" class="glass-btn inline-flex items-center gap-2 px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">
+          <i data-lucide="image-plus" class="w-5 h-5"></i> Add Photo
+        </button>
+      </div>
+    </div>
+  </section>
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <button id="closeLightbox" class="absolute top-6 right-6 text-white hover:text-rose-300 transition-colors">
+      <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+    <img id="lightboxImg" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain" src="" alt="" />
+  </div>
+
+  <!-- ===== RELATIONSHIP STATUS ===== -->
+  <section id="status" class="py-24 px-4 relative">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-rose-500 mb-4">Our Status 💑</h2>
+        <p class="text-rose-400 text-lg">Forever and always, Chinna</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-rose-300 to-pink-300 mx-auto rounded-full mt-4"></div>
+      </div>
+      <!-- Days Together Counter -->
+      <div class="glass-card p-8 text-center mb-8">
+        <p class="text-rose-400 mb-2 text-lg font-script">We've been together for</p>
+        <div id="daysCounter" class="text-5xl sm:text-7xl font-bold bg-gradient-to-r from-rose-400 via-pink-400 to-fuchsia-400 bg-clip-text text-transparent"></div>
+        <p class="text-rose-400 mt-2 text-lg font-script">beautiful days 💕</p>
+        <div class="grid grid-cols-3 gap-4 mt-6">
+          <div class="glass-mini p-4 rounded-2xl">
+            <p id="monthsCount" class="text-2xl font-bold text-rose-500"></p>
+            <p class="text-rose-400 text-sm">Months</p>
+          </div>
+          <div class="glass-mini p-4 rounded-2xl">
+            <p id="hoursCount" class="text-2xl font-bold text-rose-500"></p>
+            <p class="text-rose-400 text-sm">Hours</p>
+          </div>
+          <div class="glass-mini p-4 rounded-2xl">
+            <p id="beatsCount" class="text-2xl font-bold text-rose-500"></p>
+            <p class="text-rose-400 text-sm">Heartbeats</p>
+          </div>
+        </div>
+      </div>
+      <!-- Countdown Timers -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="glass-card p-6">
+          <h3 class="font-script text-2xl text-rose-500 mb-3">🎂 Next Birthday</h3>
+          <div id="birthdayCountdown" class="grid grid-cols-4 gap-3 text-center"></div>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="font-script text-2xl text-rose-500 mb-3">💍 Anniversary Countdown</h3>
+          <div id="anniversaryCountdown" class="grid grid-cols-4 gap-3 text-center"></div>
+        </div>
+      </div>
+      <!-- Mood & Love Notes -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="glass-card p-6">
+          <h3 class="font-script text-2xl text-rose-500 mb-4">💕 Today's Mood</h3>
+          <div class="flex flex-wrap gap-3 justify-center" id="moodPicker">
+            <button class="mood-btn" data-mood="🥰 In Love">🥰</button>
+            <button class="mood-btn" data-mood="😍 Adoring">😍</button>
+            <button class="mood-btn" data-mood="🥺 Missing You">🥺</button>
+            <button class="mood-btn" data-mood="😘 Kissy">😘</button>
+            <button class="mood-btn" data-mood="🤗 Cuddly">🤗</button>
+            <button class="mood-btn" data-mood="😊 Happy">😊</button>
+            <button class="mood-btn" data-mood="🥳 Celebrating">🥳</button>
+            <button class="mood-btn" data-mood="💭 Daydreaming">💭</button>
+          </div>
+          <p id="currentMood" class="text-center mt-4 text-rose-500 font-script text-xl"></p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="font-script text-2xl text-rose-500 mb-4">💌 Daily Love Note</h3>
+          <textarea id="dailyNote" class="w-full bg-white/50 rounded-xl p-4 text-rose-600 placeholder-rose-300 border border-rose-100 focus:border-rose-300 focus:outline-none resize-none" rows="3" placeholder="Write something sweet to Chinna..."></textarea>
+          <button id="saveNote" class="mt-3 bg-gradient-to-r from-rose-400 to-pink-400 text-white px-6 py-2 rounded-full font-semibold hover:scale-105 transition-all shadow-md shadow-rose-200">Save Note 💕</button>
+          <div id="savedNotes" class="mt-4 space-y-2 max-h-40 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAVORITE THINGS ABOUT CHINNA ===== -->
+  <section id="favorites" class="py-24 px-4 relative bg-gradient-to-b from-dreamy to-blush">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-rose-500 mb-4">Why I Love Chinna 💗</h2>
+        <p class="text-rose-400 text-lg">A million reasons, here are just a few</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-rose-300 to-pink-300 mx-auto rounded-full mt-4"></div>
+      </div>
+      <div id="favoritesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+      <div class="text-center mt-12">
+        <button id="addFavBtn" class="glass-btn inline-flex items-center gap-2 px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">
+          <i data-lucide="heart" class="w-5 h-5"></i> Add More Love
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOVE LETTERS ===== -->
+  <section id="letters" class="py-24 px-4 relative">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-rose-500 mb-4">Love Letters 💌</h2>
+        <p class="text-rose-400 text-lg">From my heart to yours, Chinna</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-rose-300 to-pink-300 mx-auto rounded-full mt-4"></div>
+      </div>
+      <div id="lettersContainer" class="space-y-8"></div>
+      <div class="text-center mt-12">
+        <button id="addLetterBtn" class="glass-btn inline-flex items-center gap-2 px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">
+          <i data-lucide="pen-tool" class="w-5 h-5"></i> Write New Letter
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PERIOD CYCLE CARE ===== -->
+  <section id="wellness" class="py-24 px-4 relative bg-gradient-to-b from-rose-50 to-pink-50">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-rose-500 mb-4">Chinna Care 🌸</h2>
+        <p class="text-rose-400 text-lg">Take care of yourself, Chinna ❤️</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-rose-300 to-pink-300 mx-auto rounded-full mt-4"></div>
+        <button id="wellnessLock" class="mt-6 glass-btn inline-flex items-center gap-2 px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">
+          <i data-lucide="lock" class="w-5 h-5" id="lockIcon"></i> <span id="lockText">Unlock Private Section</span>
+        </button>
+      </div>
+      <div id="wellnessContent" class="hidden">
+        <!-- Period Tracker -->
+        <div class="glass-card p-6 mb-8">
+          <h3 class="font-script text-2xl text-rose-500 mb-4">🌸 Period Tracker</h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <p class="text-rose-400 text-sm mb-2">Last period start date:</p>
+              <input type="date" id="lastPeriod" class="w-full bg-white/60 border border-rose-100 rounded-xl p-3 text-rose-600 focus:outline-none focus:border-rose-300" />
+              <p class="text-rose-400 text-sm mt-2">Average cycle length (days):</p>
+              <input type="number" id="cycleLength" value="28" min="20" max="40" class="w-full bg-white/60 border border-rose-100 rounded-xl p-3 text-rose-600 focus:outline-none focus:border-rose-300" />
+              <button id="savePeriodData" class="mt-4 bg-gradient-to-r from-rose-400 to-pink-400 text-white px-6 py-2 rounded-full font-semibold hover:scale-105 transition-all shadow-md shadow-rose-200">Save & Predict 💗</button>
+            </div>
+            <div>
+              <div class="glass-mini p-5 rounded-2xl text-center">
+                <p class="text-rose-400 mb-1">Next Period Expected:</p>
+                <p id="nextPeriod" class="text-2xl font-bold text-rose-500 font-script">--</p>
+                <p id="daysUntilPeriod" class="text-rose-400 mt-1"></p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 mt-4">
+                <div class="glass-mini p-3 rounded-xl text-center">
+                  <p class="text-rose-400 text-xs">Current Day</p>
+                  <p id="cycleDay" class="text-xl font-bold text-rose-500">--</p>
+                </div>
+                <div class="glass-mini p-3 rounded-xl text-center">
+                  <p class="text-rose-400 text-xs">Phase</p>
+                  <p id="cyclePhase" class="text-sm font-bold text-rose-500">--</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Self-care Reminders -->
+        <div class="glass-card p-6 mb-8">
+          <h3 class="font-script text-2xl text-rose-500 mb-4">🌿 Self-Care Reminders</h3>
+          <div id="selfCareReminders" class="grid sm:grid-cols-2 gap-4"></div>
+        </div>
+        <!-- Comfort Messages -->
+        <div class="glass-card p-6 mb-8 text-center">
+          <h3 class="font-script text-2xl text-rose-500 mb-4">💕 Comfort Corner</h3>
+          <div id="comfortMessage" class="glass-mini p-6 rounded-2xl">
+            <p class="text-rose-500 text-xl font-script"></p>
+          </div>
+        </div>
+        <!-- Mood Log -->
+        <div class="glass-card p-6">
+          <h3 class="font-script text-2xl text-rose-500 mb-4">📝 Mood Log</h3>
+          <div class="flex flex-wrap gap-3 justify-center mb-4" id="wellnessMoodPicker">
+            <button class="wellness-mood" data-wmood="😌 Calm">😌</button>
+            <button class="wellness-mood" data-wmood="😊 Happy">😊</button>
+            <button class="wellness-mood" data-wmood="😫 Tired">😫</button>
+            <button class="wellness-mood" data-wmood="😐 Okay">😐</button>
+            <button class="wellness-mood" data-wmood="😢 Sad">😢</button>
+            <button class="wellness-mood" data-wmood="😤 Irritated">😤</button>
+            <button class="wellness-mood" data-wmood="🤕 In Pain">🤕</button>
+            <button class="wellness-mood" data-wmood="🥰 Loved">🥰</button>
+          </div>
+          <div id="moodLog" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FUTURE DREAMS ===== -->
+  <section id="dreams" class="py-24 px-4 relative bg-gradient-to-b from-blush to-dreamy">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-rose-500 mb-4">Future Dreams 🌟</h2>
+        <p class="text-rose-400 text-lg">Our dreams together, one by one</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-rose-300 to-pink-300 mx-auto rounded-full mt-4"></div>
+      </div>
+      <div id="dreamsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8"></div>
+      <div class="text-center mt-12">
+        <button id="addDreamBtn" class="glass-btn inline-flex items-center gap-2 px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">
+          <i data-lucide="sparkles" class="w-5 h-5"></i> Add New Dream
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORGIVENESS ===== -->
+  <section id="forgiveness" class="py-24 px-4 relative">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-rose-500 mb-4">Forgiveness 🕊️</h2>
+        <p class="text-rose-400 text-lg">Because love is bigger than any mistake</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-rose-300 to-pink-300 mx-auto rounded-full mt-4"></div>
+      </div>
+      <div class="glass-card p-8 text-center mb-8">
+        <div class="text-6xl mb-6 animate-pulse-slow">🕊️</div>
+        <p class="text-rose-600 text-xl font-script mb-4">"Forgiveness is the fragrance that the violet sheds on the heel that has crushed it."</p>
+        <p class="text-rose-400 mb-6">No matter what happens, my love for you will always be stronger. I forgive, I understand, I love you Chinna.</p>
+        <textarea id="forgivenessNote" class="w-full bg-white/50 rounded-xl p-4 text-rose-600 placeholder-rose-300 border border-rose-100 focus:border-rose-300 focus:outline-none resize-none" rows="4" placeholder="Write your feelings... Let it all out, Chinna will understand 💗"></textarea>
+        <button id="sendForgiveness" class="mt-4 bg-gradient-to-r from-rose-400 to-pink-400 text-white px-8 py-3 rounded-full font-semibold hover:scale-105 transition-all shadow-md shadow-rose-200 text-lg">Send With Love 🕊️💕</button>
+      </div>
+      <div id="forgivenessWall" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="py-12 px-4 bg-gradient-to-b from-blush to-rose-100 text-center">
+    <p class="font-script text-3xl text-rose-500 mb-2">Forever Yours ❤️</p>
+    <p class="text-rose-400">Made with 💕 by Chandan, for his Chinna</p>
+    <p class="text-rose-300 text-sm mt-4">© 2024 — Our Love Story</p>
+  </footer>
+
+  <!-- ===== MODALS ===== -->
+  <!-- Add Memory Modal -->
+  <div id="memoryModal" class="modal-overlay hidden">
+    <div class="glass-card p-8 max-w-lg w-full mx-4 rounded-3xl">
+      <h3 class="font-script text-3xl text-rose-500 mb-6 text-center">Add a Memory 💕</h3>
+      <input type="date" id="memDate" class="modal-input mb-3" />
+      <input type="text" id="memTitle" class="modal-input mb-3" placeholder="Memory title..." />
+      <textarea id="memMessage" class="modal-input mb-3 resize-none" rows="3" placeholder="Describe this memory..."></textarea>
+      <input type="text" id="memPhoto" class="modal-input mb-4" placeholder="Image URL (optional)" />
+      <div class="flex gap-3 justify-center">
+        <button id="saveMemory" class="bg-gradient-to-r from-rose-400 to-pink-400 text-white px-6 py-3 rounded-full font-semibold hover:scale-105 transition-all shadow-md shadow-rose-200">Save 💗</button>
+        <button id="cancelMemory" class="glass-btn px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Photo Modal -->
+  <div id="photoModal" class="modal-overlay hidden">
+    <div class="glass-card p-8 max-w-lg w-full mx-4 rounded-3xl">
+      <h3 class="font-script text-3xl text-rose-500 mb-6 text-center">Add Photo 📸</h3>
+      <input type="text" id="photoUrl" class="modal-input mb-3" placeholder="Image URL" />
+      <input type="text" id="photoCaption" class="modal-input mb-4" placeholder="Caption (optional)" />
+      <div class="flex gap-3 justify-center">
+        <button id="savePhoto" class="bg-gradient-to-r from-rose-400 to-pink-400 text-white px-6 py-3 rounded-full font-semibold hover:scale-105 transition-all shadow-md shadow-rose-200">Save 💗</button>
+        <button id="cancelPhoto" class="glass-btn px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Favorite Modal -->
+  <div id="favModal" class="modal-overlay hidden">
+    <div class="glass-card p-8 max-w-lg w-full mx-4 rounded-3xl">
+      <h3 class="font-script text-3xl text-rose-500 mb-6 text-center">Add More Love 💗</h3>
+      <input type="text" id="favTitle" class="modal-input mb-3" placeholder="What do you love?" />
+      <textarea id="favDesc" class="modal-input mb-3 resize-none" rows="2" placeholder="Why do you love it?"></textarea>
+      <input type="text" id="favIcon" class="modal-input mb-4" placeholder="Emoji icon (e.g. 💕)" />
+      <div class="flex gap-3 justify-center">
+        <button id="saveFav" class="bg-gradient-to-r from-rose-400 to-pink-400 text-white px-6 py-3 rounded-full font-semibold hover:scale-105 transition-all shadow-md shadow-rose-200">Save 💗</button>
+        <button id="cancelFav" class="glass-btn px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Letter Modal -->
+  <div id="letterModal" class="modal-overlay hidden">
+    <div class="glass-card p-8 max-w-lg w-full mx-4 rounded-3xl">
+      <h3 class="font-script text-3xl text-rose-500 mb-6 text-center">Write a Love Letter 💌</h3>
+      <input type="text" id="letterTitle" class="modal-input mb-3" placeholder="Letter title..." />
+      <textarea id="letterContent" class="modal-input mb-4 resize-none" rows="6" placeholder="Pour your heart out..."></textarea>
+      <div class="flex gap-3 justify-center">
+        <button id="saveLetter" class="bg-gradient-to-r from-rose-400 to-pink-400 text-white px-6 py-3 rounded-full font-semibold hover:scale-105 transition-all shadow-md shadow-rose-200">Seal With Love 💕</button>
+        <button id="cancelLetter" class="glass-btn px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Dream Modal -->
+  <div id="dreamModal" class="modal-overlay hidden">
+    <div class="glass-card p-8 max-w-lg w-full mx-4 rounded-3xl">
+      <h3 class="font-script text-3xl text-rose-500 mb-6 text-center">Add a Dream ✨</h3>
+      <select id="dreamCategory" class="modal-input mb-3">
+        <option value="🌍">🌍 Places to Visit</option>
+        <option value="🎯">🎯 Goals Together</option>
+        <option value="💕">💕 Dream Dates</option>
+        <option value="✅">✅ Bucket List</option>
+        <option value="🏠">🏠 Future Plans</option>
+      </select>
+      <input type="text" id="dreamTitle" class="modal-input mb-3" placeholder="Dream title..." />
+      <textarea id="dreamDesc" class="modal-input mb-3 resize-none" rows="2" placeholder="Describe the dream..."></textarea>
+      <input type="text" id="dreamImg" class="modal-input mb-4" placeholder="Image URL (optional)" />
+      <div class="flex gap-3 justify-center">
+        <button id="saveDream" class="bg-gradient-to-r from-rose-400 to-pink-400 text-white px-6 py-3 rounded-full font-semibold hover:scale-105 transition-all shadow-md shadow-rose-200">Add Dream 💗</button>
+        <button id="cancelDream" class="glass-btn px-6 py-3 rounded-full text-rose-500 font-semibold hover:scale-105 transition-all">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[200] glass-card px-6 py-4 rounded-2xl text-rose-600 font-semibold shadow-xl transform translate-y-20 opacity-0 transition-all duration-500 max-w-sm"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script.js"></script>
+</body>
+</html>
